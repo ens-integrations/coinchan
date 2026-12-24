@@ -41,7 +41,7 @@ pnpm check
 - **State Management**: React Query 5.85 with persistent localStorage caching (24-hour retention)
 - **Styling**: Tailwind CSS 4.1 + class-variance-authority (CVA) for component variants
 - **UI Components**: Radix UI primitives (dialog, dropdown, tabs, slider, etc.)
-- **Web3 Integration**: Wagmi 2.16 + Viem 2.29 + RainbowKit 2.2
+- **Web3 Integration**: Wagmi 2.16 + Viem 2.35 + RainbowKit 2.2
 - **Blockchain RPC**: Multi-endpoint fallback (DRPC with batching, Alchemy, Cloudflare)
 - **Internationalization**: react-i18next 15.5 with auto language detection (English, Chinese)
 - **Data Visualization**: Recharts 2.15 + lightweight-charts 5.0
