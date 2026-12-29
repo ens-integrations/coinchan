@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { isAddress } from "viem";
+import { BaseError, ContractFunctionRevertedError, isAddress } from "viem";
 import { mainnet } from "viem/chains";
 import { usePublicClient } from "wagmi";
 import { isWeiName } from "./use-wei-name";
@@ -13,6 +13,19 @@ const normalizeEnsName = (name: string): string => {
     console.warn("ENS name normalization failed:", error);
     return name.toLowerCase();
   }
+};
+
+// Short message for the UI. The full viem error can be thousands of characters long, so it only goes to the console.
+const getResolutionErrorMessage = (error: unknown): string => {
+  if (error instanceof BaseError) {
+    // The Universal Resolver reverts on malformed names such as "foo..eth"
+    const revert = error.walk((e) => e instanceof ContractFunctionRevertedError);
+    if (revert instanceof ContractFunctionRevertedError && revert.data?.errorName === "DNSDecodingFailed") {
+      return "ENS name not found";
+    }
+    return "Failed to resolve name";
+  }
+  return error instanceof Error ? error.message : "Failed to resolve name";
 };
 
 export interface ENSResolutionResult {
@@ -191,7 +204,7 @@ export function useENSResolution(input: string): ENSResolutionResult {
         setResult({
           address: null,
           isLoading: false,
-          error: error instanceof Error ? error.message : "Failed to resolve name",
+          error: getResolutionErrorMessage(error),
           isENS: isENSName,
           isWei: isWei,
         });
